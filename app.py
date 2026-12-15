@@ -480,3 +480,30 @@ elif menu == "💰 Income & Revenue Entry":
             f"{client} (TSH {tsh_val:,.0f})"
             if client and tsh_val > 0
             else (f"TSH {tsh_val:,.0f}" if tsh_val > 0 else client)
+        )
+        new_row = pd.DataFrame(
+            [[
+                str(entry_date),
+                entry_time.strftime("%H:%M"),
+                aircraft,
+                source,
+                route.strip(),
+                client_display,
+                round(u_val, 2),
+                att_str,
+            ]],
+            columns=INCOME_COLS,
+        )
+        st.session_state.income_df = pd.concat(
+            [st.session_state.income_df, new_row], ignore_index=True
+        )
+        st.session_state.income_df = sync_sheet(
+            "Income", st.session_state.income_df
+        )
+        st.success(
+            f"Income saved: TSH {tsh_val:,.0f} → {format_usd(round(u_val, 2))}!"
+        )
+
+    st.subheader("Recorded Income")
+    st.dataframe(
+        style_alternating_months(st
